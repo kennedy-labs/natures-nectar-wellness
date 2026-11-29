@@ -8,6 +8,11 @@ import {
   updateProductSchema,
 } from "@/features/products/validations/product.validation";
 import { createProductSlug } from "@/features/products/utils/product.utils";
+import {
+  getProductProblemMeta,
+  isStorefrontReadyProduct,
+  matchesSymptomOrTextQuery,
+} from "@/features/products/utils/problem-taxonomy";
 import { ApiError } from "@/server/http/api-error";
 import {
   createProduct as createProductRecord,
@@ -19,7 +24,6 @@ import {
   findFeaturedProducts,
   findPopularProducts,
   permanentlyDeleteProduct as permanentlyDeleteProductRecord,
-  searchActiveProducts,
   updateProduct as updateProductRecord,
 } from "@/server/repositories/product.repository";
 
@@ -66,20 +70,48 @@ export const getPopularProducts = cache(async (limit = 6) =>
 export async function searchStorefrontProducts(params: {
   query?: string;
   categorySlug?: string;
+  problemId?: string;
   limit?: number;
 }) {
   const query = params.query?.trim().slice(0, 80) || undefined;
   const categorySlug = params.categorySlug?.trim().slice(0, 80) || undefined;
+  const problemId = params.problemId?.trim().slice(0, 60) || undefined;
 
-  if (!query && !categorySlug && !params.limit) {
-    return getAllProducts();
+  const all = await getAllProducts();
+  let filtered = all.filter(isStorefrontReadyProduct);
+
+  if (categorySlug) {
+    filtered = filtered.filter(
+      (product) => product.category?.slug === categorySlug
+    );
   }
 
-  return searchActiveProducts({
-    query,
-    categorySlug,
-    limit: params.limit,
+  if (problemId) {
+    filtered = filtered.filter(
+      (product) => getProductProblemMeta(product).pillarId === problemId
+    );
+  }
+
+  if (query) {
+    filtered = filtered.filter((product) =>
+      matchesSymptomOrTextQuery(product, query)
+    );
+  }
+
+  filtered.sort((a, b) => {
+    if (a.isFeatured && !b.isFeatured) return -1;
+    if (!a.isFeatured && b.isFeatured) return 1;
+    if (a.stockQuantity > 0 && b.stockQuantity <= 0) return -1;
+    if (a.stockQuantity <= 0 && b.stockQuantity > 0) return 1;
+    return 0;
   });
+
+  if (params.limit) {
+    const safeLimit = Math.max(1, Math.min(params.limit, 50));
+    return filtered.slice(0, safeLimit);
+  }
+
+  return filtered;
 }
 
 export async function getAllProductsForAdmin() {

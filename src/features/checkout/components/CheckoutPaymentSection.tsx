@@ -36,13 +36,13 @@ type PaymentOption = {
 const PAYMENT_OPTIONS: PaymentOption[] = [
   {
     value: "MPESA_BUY_GOODS",
-    title: "M-Pesa STK Push",
-    subtitle: "Instant Safaricom PIN prompt on your phone to authorize payment.",
+    title: "Lipia na M-Pesa",
+    subtitle: "Receive a Safaricom M-Pesa PIN prompt straight on your phone.",
   },
   {
     value: "CASH_ON_PICKUP",
-    title: "Cash on Pickup",
-    subtitle: "Pay in cash directly when collecting your order.",
+    title: "Lipa Ukifika (Cash on Pickup)",
+    subtitle: "Order now and pay in cash directly when collecting.",
   },
 ];
 
@@ -98,10 +98,10 @@ export function CheckoutPaymentSection({
           id="checkout-step-payment"
           className="font-display text-xl font-medium text-foreground"
         >
-          Payment method
+          How would you like to pay?
         </h2>
         <p className="text-xs text-muted-foreground">
-          Choose instant M-Pesa mobile confirmation or Cash on Pickup.
+          Choose instant M-Pesa PIN prompt or Cash on Pickup (Lipa Ukifika).
         </p>
       </div>
 

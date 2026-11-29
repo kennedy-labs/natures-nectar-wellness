@@ -1,9 +1,9 @@
 export const SITE_NAME = "Nature's Nectar Wellness";
 export const SITE_TITLE =
-  "Nature's Nectar Wellness – Herbal Supplements & Teas in Kenya";
+  "Nature's Nectar Wellness – Kenyan Natural Remedies & Herbs";
 export const SITE_DESCRIPTION =
-  "Shop herbal supplements, raw forest honey, mineral resins, and natural wellness teas delivered across Kenya.";
-export const DEFAULT_OG_IMAGE = "/images/mau-forest-honey.jpg";
+  "Natural Kenyan herbs and remedies for stomach acid, energy, pressure, joint care, and everyday wellness — pay easily via M-Pesa with Nairobi delivery.";
+export const DEFAULT_OG_IMAGE = "/images/storefront/hero-kenyan-wellness.jpg";
 
 export const BUSINESS_LOCATION = {
   shopName: "Nature's Nectar Wellness",

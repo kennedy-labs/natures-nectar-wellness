@@ -23,6 +23,7 @@ export function ProductGrid({ products }: ProductGridProps) {
             description={product.description}
             benefits={product.benefits}
             categoryName={product.category?.name}
+            categorySlug={product.category?.slug}
             price={product.price}
             stockQuantity={product.stockQuantity}
             image={product.image}

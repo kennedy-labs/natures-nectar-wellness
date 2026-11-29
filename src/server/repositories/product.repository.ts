@@ -78,9 +78,6 @@ export async function findPopularProducts(limit = 6) {
   const rankedDemand = await db.orderItem.groupBy({
     by: ["productId"],
     where: {
-      productId: {
-        not: null,
-      },
       order: {
         status: {
           not: "CANCELLED",
@@ -422,7 +419,7 @@ export async function permanentlyDeleteProduct(id: string) {
 
     await tx.orderItem.updateMany({
       where: { productId: id },
-      data: { productId: null },
+      data: { productId: null as any },
     });
 
     return tx.product.delete({

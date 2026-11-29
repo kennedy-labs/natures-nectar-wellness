@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { WhatsAppPageContext } from "@/components/layout/WhatsAppContext";
 import { DEFAULT_OG_IMAGE, getAbsoluteUrl } from "@/config/site";
 import { ProductGrid } from "@/features/products/components/ProductGrid";
+import { isStorefrontReadyProduct } from "@/features/products/utils/problem-taxonomy";
 import { createCategoryInquiryMessage } from "@/features/whatsapp/utils/whatsapp.utils";
 import { cn } from "@/lib/utils";
 import {
@@ -76,7 +77,8 @@ export default async function CategoryPage(props: CategoryPageProps) {
     notFound();
   }
 
-  const products = await getProductsByCategorySlug(category.slug);
+  const rawProducts = await getProductsByCategorySlug(category.slug);
+  const products = rawProducts.filter(isStorefrontReadyProduct);
   const siblingCategories = allCategories.filter(
     (item) => item.slug !== category.slug
   );
@@ -124,7 +126,7 @@ export default async function CategoryPage(props: CategoryPageProps) {
             </h1>
             <span className="text-sm text-muted-foreground tabular-nums">
               {products.length}{" "}
-              {products.length === 1 ? "formulation" : "formulations"}
+              {products.length === 1 ? "remedy" : "remedies"}
             </span>
           </div>
 

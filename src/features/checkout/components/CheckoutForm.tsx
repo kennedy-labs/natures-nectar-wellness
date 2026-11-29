@@ -382,11 +382,11 @@ export function CheckoutForm({
             ? "Select Cash on Pickup (M-Pesa awaiting activation)"
             : isSubmitting
               ? selectedPaymentMethod === "MPESA_BUY_GOODS"
-                ? "Opening M-Pesa payment..."
+                ? "Sending M-Pesa prompt to your phone..."
                 : "Submitting order..."
               : selectedPaymentMethod === "MPESA_BUY_GOODS"
-                ? "Pay with M-Pesa & Complete Order"
-                : "Complete Order"}
+                ? "Lipia na M-Pesa & Complete Order"
+                : "Confirm Order"}
         </button>
       </div>
 

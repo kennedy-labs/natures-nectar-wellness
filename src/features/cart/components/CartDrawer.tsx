@@ -44,10 +44,10 @@ export function CartDrawer() {
       <SheetContent className="flex w-full flex-col border-border bg-background px-5 py-6 sm:max-w-md sm:p-6">
         <SheetHeader className="border-b border-border pb-4 text-left">
           <SheetTitle className="font-display text-2xl font-medium tracking-tight">
-            Your Bag
+            Your Basket · Kikapu
           </SheetTitle>
           <SheetDescription className="text-xs text-muted-foreground">
-            Review quantities before continuing to checkout.
+            Check your items before paying with M-Pesa or Cash on Pickup.
           </SheetDescription>
         </SheetHeader>
 
@@ -58,10 +58,11 @@ export function CartDrawer() {
                 <ShoppingBag className="h-5 w-5" />
               </div>
               <p className="mt-4 font-display text-lg font-medium text-foreground">
-                Your bag is empty
+                Your basket is empty
               </p>
               <p className="mt-1 max-w-xs text-xs leading-relaxed text-muted-foreground">
-                Explore raw honey, mineral resins, and herbal teas to get started.
+                Pick herbs for stomach acid, energy, pressure, or daily health
+                to get started.
               </p>
               <Button
                 asChild
@@ -70,7 +71,7 @@ export function CartDrawer() {
                 className="mt-5 min-h-10"
               >
                 <Link href="/products" onClick={() => setOpen(false)}>
-                  Browse formulations
+                  See all remedies
                 </Link>
               </Button>
             </div>
@@ -169,7 +170,7 @@ export function CartDrawer() {
               <>
                 <Button asChild className="min-h-11 w-full">
                   <Link href="/checkout" onClick={() => setOpen(false)}>
-                    Proceed to checkout
+                    Proceed to Checkout · Lipia
                   </Link>
                 </Button>
                 <Button

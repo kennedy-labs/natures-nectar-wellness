@@ -65,7 +65,7 @@ export default function AboutPage() {
     name: `About ${SITE_NAME}`,
     url: getAbsoluteUrl("/about"),
     description:
-      "Kenyan botanical apothecary offering small-batch herbal teas, raw forest honey, mineral resins, and natural wellness supplements.",
+      "Kenyan natural herbal shop offering pure teas, raw honey, mineral resins, and everyday herbal remedies delivered across Kenya.",
   };
 
   const breadcrumbSchema = {
@@ -112,15 +112,15 @@ export default function AboutPage() {
 
       <header className="space-y-4 pb-10">
         <p className="text-xs font-medium tracking-[0.04em] text-primary uppercase">
-          Our Story &amp; Craft
+          Our Story &amp; Care
         </p>
         <h1 className="max-w-3xl font-display text-3xl font-medium tracking-tight text-foreground sm:text-4xl md:text-[2.75rem] md:leading-[1.12] text-balance">
-          Botanical simplicity crafted for everyday Kenyan wellness
+          Simple, honest Kenyan herbs for everyday health
         </h1>
         <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-[17px]">
-          {SITE_NAME} brings together small-batch herbal teas, raw forest
-          honey, pure mineral resins, and natural supplements selected with
-          honesty, clean labeling, and attentive customer support.
+          {SITE_NAME} brings you pure herbs, raw forest honey, and natural
+          remedies labeled clearly—so you always know what helps your stomach,
+          energy, pressure, or joints without confusing jargon.
         </p>
       </header>
 
@@ -176,7 +176,7 @@ export default function AboutPage() {
           <div className="flex flex-col gap-2.5 pt-2 sm:flex-row sm:flex-wrap">
             <Button asChild className="min-h-11 w-full sm:w-auto">
               <Link href="/products">
-                Browse formulations
+                See all remedies
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>

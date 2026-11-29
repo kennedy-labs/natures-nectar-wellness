@@ -14,6 +14,11 @@ import {
 } from "@/features/inventory/utils/inventory.utils";
 import { ProductMobilePurchaseBar } from "@/features/products/components/ProductMobilePurchaseBar";
 import {
+  getPlainProductDescription,
+  getProductProblemMeta,
+  isGenericCatalogCopy,
+} from "@/features/products/utils/problem-taxonomy";
+import {
   createProductInquiryMessage,
   getProductInquiryUrl,
 } from "@/features/whatsapp/utils/whatsapp.utils";
@@ -42,7 +47,8 @@ export async function generateMetadata(
     };
   }
 
-  const description = (product.benefits ?? product.description).slice(0, 160);
+  const problemMeta = getProductProblemMeta(product);
+  const description = getPlainProductDescription(product).slice(0, 160);
   const canonicalPath = `/products/${product.slug}`;
   const ogImage =
     product.image && !product.image.startsWith("data:")
@@ -50,13 +56,13 @@ export async function generateMetadata(
       : DEFAULT_OG_IMAGE;
 
   return {
-    title: product.name,
+    title: `${product.name} (${problemMeta.bracketProblem})`,
     description,
     alternates: {
       canonical: canonicalPath,
     },
     openGraph: {
-      title: `${product.name} | ${SITE_NAME}`,
+      title: `${product.name} (${problemMeta.bracketProblem}) | ${SITE_NAME}`,
       description,
       url: canonicalPath,
       type: "website",
@@ -64,7 +70,7 @@ export async function generateMetadata(
     },
     twitter: {
       card: "summary_large_image",
-      title: `${product.name} | ${SITE_NAME}`,
+      title: `${product.name} (${problemMeta.bracketProblem}) | ${SITE_NAME}`,
       description,
       images: [ogImage],
     },
@@ -80,7 +86,11 @@ export default async function ProductPage(props: ProductPageProps) {
   }
 
   const inventoryStatus = getInventoryStatus(product.stockQuantity);
-  const whatsappUrl = getProductInquiryUrl(product.name);
+  const problemMeta = getProductProblemMeta(product);
+  const plainSummary = getPlainProductDescription(product);
+  const whatsappUrl = getProductInquiryUrl(
+    `${product.name} (${problemMeta.bracketProblem})`
+  );
   const productUrl = getAbsoluteUrl(`/products/${product.slug}`);
   const schemaImage =
     product.image && !product.image.startsWith("data:")
@@ -91,7 +101,7 @@ export default async function ProductPage(props: ProductPageProps) {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
-    description: product.description,
+    description: plainSummary,
     image: [schemaImage],
     sku: product.id,
     brand: {
@@ -124,7 +134,7 @@ export default async function ProductPage(props: ProductPageProps) {
       {
         "@type": "ListItem",
         position: 2,
-        name: "Products",
+        name: "Remedies",
         item: getAbsoluteUrl("/products"),
       },
       {
@@ -136,9 +146,16 @@ export default async function ProductPage(props: ProductPageProps) {
     ],
   };
 
+  const showDetailedBenefits =
+    Boolean(product.benefits) && !isGenericCatalogCopy(product.benefits);
+
   return (
     <section className="mx-auto max-w-6xl px-4 py-8 pb-24 sm:px-6 sm:py-12 md:pb-14">
-      <WhatsAppPageContext message={createProductInquiryMessage(product.name)} />
+      <WhatsAppPageContext
+        message={createProductInquiryMessage(
+          `${product.name} (${problemMeta.bracketProblem})`
+        )}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -164,10 +181,10 @@ export default async function ProductPage(props: ProductPageProps) {
         </Link>
         <span aria-hidden="true">/</span>
         <Link
-          href="/products"
+          href={`/products?problem=${encodeURIComponent(problemMeta.pillarId)}`}
           className="underline-offset-4 hover:text-foreground hover:underline"
         >
-          Products
+          Remedies
         </Link>
         {product.category ? (
           <>
@@ -200,7 +217,7 @@ export default async function ProductPage(props: ProductPageProps) {
               <div className="flex h-full flex-col items-center justify-center gap-2 bg-[radial-gradient(circle_at_top,rgba(31,78,55,0.08),transparent_70%)] px-8 text-center">
                 <Leaf className="h-7 w-7 text-primary/70" />
                 <span className="font-display text-sm font-medium text-muted-foreground">
-                  Nature&apos;s Nectar Apothecary
+                  {product.name}
                 </span>
               </div>
             )}
@@ -208,7 +225,7 @@ export default async function ProductPage(props: ProductPageProps) {
         </div>
 
         {/* Right Contiguous Decision & Specification Column */}
-        <div className="space-y-7 md:col-span-6">
+        <div className="space-y-6 md:col-span-6">
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-2 text-xs font-medium">
               {product.category ? (
@@ -244,9 +261,18 @@ export default async function ProductPage(props: ProductPageProps) {
               {product.name}
             </h1>
 
-            <p className="max-w-[60ch] text-base leading-relaxed text-muted-foreground">
-              {product.description}
+            <p className="text-base font-medium text-primary sm:text-lg">
+              ({problemMeta.bracketProblem})
             </p>
+
+            <div className="rounded-xl border border-border bg-card/70 p-4">
+              <p className="text-xs font-semibold text-primary">
+                What this helps with · Hii inasaidia nini
+              </p>
+              <p className="mt-1.5 max-w-[60ch] text-sm leading-relaxed text-foreground sm:text-base">
+                {plainSummary}
+              </p>
+            </div>
           </div>
 
           {/* Contiguous Purchase Module */}
@@ -257,7 +283,7 @@ export default async function ProductPage(props: ProductPageProps) {
             <div className="flex items-baseline justify-between gap-4 border-b border-border/75 pb-4">
               <div>
                 <p className="text-xs font-medium text-muted-foreground">
-                  Price
+                  Bei · Price
                 </p>
                 <p className="mt-1 font-display text-2xl font-medium tabular-nums text-foreground sm:text-3xl">
                   {formatKes(product.price)}
@@ -265,7 +291,7 @@ export default async function ProductPage(props: ProductPageProps) {
               </div>
               <div className="text-right text-xs text-muted-foreground">
                 <p className="font-medium text-foreground">
-                  M-Pesa or Cash on Pickup
+                  Lipia na M-Pesa au Cash
                 </p>
                 <p className="mt-0.5">Free Nairobi delivery</p>
               </div>
@@ -290,19 +316,19 @@ export default async function ProductPage(props: ProductPageProps) {
               >
                 <a href={whatsappUrl} rel="noopener noreferrer" target="_blank">
                   <MessageCircle className="h-4 w-4 text-primary" />
-                  <span>Ask on WhatsApp about this product</span>
+                  <span>Uliza Swali Kwenye WhatsApp</span>
                 </a>
               </Button>
             ) : null}
           </div>
 
           {/* Editorial Hairline Specification Ledger */}
-          {product.benefits || product.usageInstructions || product.ingredients ? (
+          {showDetailedBenefits || product.usageInstructions || product.ingredients ? (
             <div className="max-w-[62ch] divide-y divide-border border-y border-border text-sm">
-              {product.benefits ? (
+              {showDetailedBenefits ? (
                 <div className="py-4">
                   <h2 className="font-display text-base font-medium text-foreground">
-                    Benefits
+                    Benefits · Faida Zake
                   </h2>
                   <p className="mt-1.5 leading-relaxed text-muted-foreground">
                     {product.benefits}
@@ -313,7 +339,7 @@ export default async function ProductPage(props: ProductPageProps) {
               {product.usageInstructions ? (
                 <div className="py-4">
                   <h2 className="font-display text-base font-medium text-foreground">
-                    Preparation &amp; Usage
+                    How to Use · Jinsi ya Kutumia
                   </h2>
                   <p className="mt-1.5 leading-relaxed text-muted-foreground">
                     {product.usageInstructions}
@@ -324,7 +350,7 @@ export default async function ProductPage(props: ProductPageProps) {
               {product.ingredients ? (
                 <div className="py-4">
                   <h2 className="font-display text-base font-medium text-foreground">
-                    Pure Ingredients
+                    Pure Ingredients · Viungo Asili
                   </h2>
                   <p className="mt-1.5 leading-relaxed text-muted-foreground">
                     {product.ingredients}
@@ -340,13 +366,12 @@ export default async function ProductPage(props: ProductPageProps) {
           >
             <p className="flex items-center gap-1.5 font-medium text-foreground">
               <ShieldCheck className="h-3.5 w-3.5 text-primary" />
-              <span>Delivery &amp; wellness note</span>
+              <span>Delivery &amp; natural care note</span>
             </p>
             <p>
-              Free collection at Kooni Mall, Nairobi and free drop-off within
-              Nairobi. Natural formulations are offered for everyday wellbeing and
-              are not intended to diagnose, treat, cure, or prevent any medical
-              condition.{" "}
+              Free pickup at Kooni Mall, Nairobi and free drop-off within
+              Nairobi. Natural herbs support everyday wellness and do not
+              replace hospital or doctor care.{" "}
               <Link
                 href="/terms"
                 className="font-medium text-foreground underline underline-offset-4 hover:text-primary"

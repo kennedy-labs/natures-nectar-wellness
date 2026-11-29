@@ -19,18 +19,18 @@ const WHISPER_DWELL_MS = 10_000;
 const OPTIONAL_TOPICS = [
   {
     id: "choose-product",
-    label: "Help choosing a product",
-    message: createTopicInquiryMessage("choosing the right product"),
+    label: "Stomach & acid (Tumbo)",
+    message: createTopicInquiryMessage("stomach acid, ulcers, or bloating (tumbo)"),
   },
   {
     id: "ingredients-usage",
-    label: "Ingredients & usage",
-    message: createTopicInquiryMessage("ingredients and usage"),
+    label: "Energy & men's care (Nguvu)",
+    message: createTopicInquiryMessage("energy, tiredness, or men's vitality"),
   },
   {
     id: "delivery-pickup",
-    label: "Nairobi pickup & delivery",
-    message: createTopicInquiryMessage("Nairobi delivery and pickup"),
+    label: "Nairobi delivery & M-Pesa",
+    message: createTopicInquiryMessage("Nairobi delivery, pickup, or M-Pesa payment"),
   },
 ] as const;
 
@@ -162,10 +162,10 @@ export function FloatingWhatsAppButton() {
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-0.5">
                 <p className="font-display text-base font-medium text-foreground">
-                  Nature&apos;s Nectar Concierge
+                  Uliza WhatsApp · Help Desk
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  Direct botanical help on WhatsApp
+                  Tell us how you feel — Nairobi team replies fast
                 </p>
               </div>
               <button
@@ -252,7 +252,7 @@ export function FloatingWhatsAppButton() {
               onClick={handleToggleOpen}
               className="text-left text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              Questions? Ask us on WhatsApp
+              Maswali? Uliza WhatsApp
             </button>
             <button
               type="button"

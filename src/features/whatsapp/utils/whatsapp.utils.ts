@@ -1,7 +1,7 @@
 import { getWhatsAppUrl } from "@/config/env.client";
 
 export const DEFAULT_STOREFRONT_WHATSAPP_MESSAGE =
-  "Hello Nature's Nectar Wellness, I have a question about your products.";
+  "Habari Nature's Nectar, naomba ushauri kuhusu dawa inayonifaa.";
 
 export function sanitizeWhatsappField(
   value: string | null | undefined,
@@ -23,13 +23,13 @@ export function sanitizeWhatsappField(
 export function createCategoryInquiryMessage(categoryName: string): string {
   const safeName = sanitizeWhatsappField(categoryName, 60);
   if (!safeName) return DEFAULT_STOREFRONT_WHATSAPP_MESSAGE;
-  return `Hi, I'm browsing ${safeName} and have a quick question.`;
+  return `Habari, ninaangalia ${safeName} na ningependa kuuliza swali.`;
 }
 
 export function createProductInquiryMessage(productName: string): string {
   const safeName = sanitizeWhatsappField(productName, 80);
   if (!safeName) return DEFAULT_STOREFRONT_WHATSAPP_MESSAGE;
-  return `Hi, I'd like to ask about ${safeName}.`;
+  return `Habari, ningependa kuuliza kuhusu ${safeName} (jinsi ya kutumia na bei).`;
 }
 
 export function getProductInquiryUrl(name: string) {
@@ -37,17 +37,17 @@ export function getProductInquiryUrl(name: string) {
 }
 
 export function createCheckoutHelpMessage(): string {
-  return "Hi, I need quick help at checkout.";
+  return "Habari, niko kwa checkout naomba usaidizi wa haraka.";
 }
 
 export function createOrdersPageHelpMessage(): string {
-  return "Hi, I'm checking on an order.";
+  return "Habari, naulizia hali ya order yangu.";
 }
 
 export function createTopicInquiryMessage(topic: string): string {
-  const safeTopic = sanitizeWhatsappField(topic, 50);
+  const safeTopic = sanitizeWhatsappField(topic, 55);
   if (!safeTopic) return DEFAULT_STOREFRONT_WHATSAPP_MESSAGE;
-  return `Hi, I have a question about ${safeTopic}.`;
+  return `Habari, naomba msaada kuhusu ${safeTopic}.`;
 }
 
 export function createMpesaPendingMessage({

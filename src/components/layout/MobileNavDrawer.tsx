@@ -30,7 +30,7 @@ type MobileNavDrawerProps = {
 
 const NAV_ITEMS = [
   { href: "/", label: "Home", icon: Home },
-  { href: "/products", label: "Products", icon: ShoppingBag },
+  { href: "/products", label: "Remedies", icon: ShoppingBag },
   { href: "/categories", label: "Categories", icon: Grid2x2 },
   { href: "/about", label: "About Us", icon: Info },
   { href: "/faq", label: "FAQ", icon: HelpCircle },
@@ -64,7 +64,7 @@ export function MobileNavDrawer({ whatsappUrl }: MobileNavDrawerProps) {
             <span>Nature&apos;s Nectar</span>
           </SheetTitle>
           <SheetDescription className="text-xs text-muted-foreground">
-            Kenyan Botanical Apothecary
+            Mitishamba Safi · Kenyan Herbal Care
           </SheetDescription>
         </SheetHeader>
 

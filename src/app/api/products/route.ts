@@ -15,6 +15,7 @@ import { enforceRateLimit } from "@/server/http/rate-limit";
 const productQuerySchema = z.object({
   q: z.string().trim().max(80).optional(),
   category: z.string().trim().max(80).optional(),
+  problem: z.string().trim().max(60).optional(),
   popular: z.enum(["1", "true"]).optional(),
   limit: z.coerce.number().int().min(1).max(50).optional(),
 });
@@ -34,12 +35,14 @@ export async function GET(req: Request) {
 
     const rawQ = url.searchParams.get("q") ?? undefined;
     const rawCategory = url.searchParams.get("category") ?? undefined;
+    const rawProblem = url.searchParams.get("problem") ?? undefined;
     const rawPopular = url.searchParams.get("popular") ?? undefined;
     const rawLimit = url.searchParams.get("limit") ?? undefined;
 
     if (
       rawQ !== undefined ||
       rawCategory !== undefined ||
+      rawProblem !== undefined ||
       rawPopular !== undefined ||
       rawLimit !== undefined
     ) {
@@ -52,11 +55,12 @@ export async function GET(req: Request) {
       const parsed = productQuerySchema.parse({
         q: rawQ || undefined,
         category: rawCategory || undefined,
+        problem: rawProblem || undefined,
         popular: rawPopular || undefined,
         limit: rawLimit || undefined,
       });
 
-      if (parsed.popular && !parsed.q && !parsed.category) {
+      if (parsed.popular && !parsed.q && !parsed.category && !parsed.problem) {
         const products = await getPopularProducts(parsed.limit ?? 5);
         return apiOk(products, {
           headers: {
@@ -68,6 +72,7 @@ export async function GET(req: Request) {
       const products = await searchStorefrontProducts({
         query: parsed.q,
         categorySlug: parsed.category,
+        problemId: parsed.problem,
         limit: parsed.limit,
       });
 

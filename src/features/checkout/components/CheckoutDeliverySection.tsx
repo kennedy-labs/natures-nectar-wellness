@@ -46,23 +46,23 @@ const DELIVERY_OPTIONS: {
 }[] = [
   {
     value: "PICKUP",
-    title: "Shop Pickup",
+    title: "Pick Up at Shop",
     feeTag: "Free",
-    description: "Collect directly from Kooni Mall, Tsavo Street, Nairobi.",
+    description: "Collect directly at Kooni Mall, Tsavo Street, Nairobi CBD.",
     icon: Store,
   },
   {
     value: "LOCAL_DELIVERY",
-    title: "Within Nairobi",
-    feeTag: "Free",
-    description: "Same/next-day local drop-off once location is confirmed.",
+    title: "Inside Nairobi",
+    feeTag: "Bure (Free)",
+    description: "Same-day or next-day rider delivery inside Nairobi.",
     icon: Truck,
   },
   {
     value: "COUNTRYWIDE_DELIVERY",
     title: "Outside Nairobi",
     feeTag: "Quoted first",
-    description: "Courier fee confirmed via WhatsApp before dispatch.",
+    description: "We confirm parcel fee on WhatsApp before sending.",
     icon: MapPin,
   },
 ];

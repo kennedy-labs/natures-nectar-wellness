@@ -81,7 +81,7 @@ export function HeaderSearchTrigger() {
             <div className="mx-auto flex max-w-3xl items-center gap-2">
               <InlineBotanicalSearch
                 variant="subbar"
-                placeholder="Search raw honey, shilajit, hibiscus tea..."
+                placeholder="Search acid, tumbo, pressure, nguvu, or herb..."
                 className="flex-1"
               />
               <Button

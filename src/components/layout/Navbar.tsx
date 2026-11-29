@@ -9,7 +9,7 @@ import { OrdersNavLink } from "@/features/orders/components/OrdersNavLink";
 import { DEFAULT_STOREFRONT_WHATSAPP_MESSAGE } from "@/features/whatsapp/utils/whatsapp.utils";
 
 const navLinks = [
-  { href: "/products", label: "Products" },
+  { href: "/products", label: "Remedies" },
   { href: "/categories", label: "Categories" },
   { href: "/about", label: "About" },
   { href: "/faq", label: "FAQ" },

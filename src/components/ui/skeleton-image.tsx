@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
+import { Leaf } from "lucide-react";
+
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 
@@ -27,7 +29,9 @@ export function SkeletonImage({
   const isInternalMediaApi = src.startsWith("/api/media/");
   const shouldUseNextImage = useNextImage && !isDataUri && !isInternalMediaApi;
   const [loaded, setLoaded] = useState(isDataUri);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
+  const failed = failedSrc === src;
 
   useEffect(() => {
     if (isDataUri) return;
@@ -35,6 +39,23 @@ export function SkeletonImage({
       setLoaded(true);
     }
   }, [isDataUri, src]);
+
+  if (failed) {
+    return (
+      <div
+        role="img"
+        aria-label={alt}
+        className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[radial-gradient(circle_at_top,rgba(31,78,55,0.09),transparent_72%)] px-6 text-center"
+      >
+        <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-card text-primary/80">
+          <Leaf className="h-4 w-4" />
+        </div>
+        <span className="line-clamp-1 font-display text-xs font-medium text-muted-foreground">
+          {alt}
+        </span>
+      </div>
+    );
+  }
 
   return (
     <div className="relative h-full w-full overflow-hidden">
@@ -52,7 +73,10 @@ export function SkeletonImage({
           referrerPolicy="no-referrer"
           className={cn("relative z-10 h-full w-full object-cover", className)}
           onLoad={() => setLoaded(true)}
-          onError={() => setLoaded(true)}
+          onError={() => {
+            setLoaded(true);
+            setFailedSrc(src);
+          }}
         />
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
@@ -66,7 +90,10 @@ export function SkeletonImage({
           referrerPolicy="no-referrer"
           className={cn("relative z-10 h-full w-full object-cover", className)}
           onLoad={() => setLoaded(true)}
-          onError={() => setLoaded(true)}
+          onError={() => {
+            setLoaded(true);
+            setFailedSrc(src);
+          }}
         />
       )}
     </div>

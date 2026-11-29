@@ -38,15 +38,15 @@ export default async function CategoriesPage() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
       <header className="mb-8 max-w-2xl space-y-2 border-b border-border pb-6 sm:mb-10">
-        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">
-          Curated Collections
+        <p className="text-xs font-semibold tracking-[0.06em] text-primary">
+          Chagua Aina · Browse By Format
         </p>
         <h1 className="font-display text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
-          Botanical Categories
+          Herbal Categories
         </h1>
         <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Navigate our apothecary by botanical format — raw forest honey,
-          whole-leaf herbal teas, mineral resins, and extracts.
+          Browse our natural teas, raw honey, mineral resins, and daily herbal
+          remedies delivered across Kenya.
         </p>
       </header>
 

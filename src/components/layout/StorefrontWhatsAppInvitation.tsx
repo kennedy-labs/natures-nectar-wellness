@@ -9,19 +9,19 @@ import {
 
 const OPTIONAL_TOPICS = [
   {
-    id: "guidance-routine",
-    label: "Choosing a product",
-    message: createTopicInquiryMessage("choosing the right product"),
+    id: "guidance-tumbo",
+    label: "Stomach, acid & ulcers (Tumbo)",
+    message: createTopicInquiryMessage("stomach acid, gas, or ulcers (tumbo)"),
   },
   {
-    id: "guidance-usage",
-    label: "Ingredients & usage",
-    message: createTopicInquiryMessage("ingredients and usage"),
+    id: "guidance-nguvu",
+    label: "Energy & men's care (Nguvu)",
+    message: createTopicInquiryMessage("daily energy, stress, or men's vitality"),
   },
   {
     id: "guidance-delivery",
-    label: "Nairobi pickup & delivery",
-    message: createTopicInquiryMessage("Nairobi delivery and pickup"),
+    label: "Nairobi delivery & M-Pesa",
+    message: createTopicInquiryMessage("Nairobi delivery, pickup, or M-Pesa payment"),
   },
 ] as const;
 
@@ -34,22 +34,22 @@ export function StorefrontWhatsAppInvitation() {
 
   return (
     <section
-      aria-labelledby="apothecary-guidance-heading"
+      aria-labelledby="kenyan-whatsapp-guidance-heading"
       className="border-t border-border pt-12 text-center sm:pt-14"
     >
       <div className="mx-auto max-w-xl space-y-4">
-        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">
-          Personal Botanical Guidance
+        <p className="text-xs font-semibold tracking-[0.06em] text-primary">
+          Ushauri wa Bure · Real Human Support
         </p>
         <h2
-          id="apothecary-guidance-heading"
+          id="kenyan-whatsapp-guidance-heading"
           className="font-display text-2xl font-medium tracking-tight text-foreground text-balance sm:text-3xl"
         >
-          Have a question before you order?
+          Not sure which herb fits your problem? Uliza WhatsApp.
         </h2>
         <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Message our apothecary team on WhatsApp for usage guidance, ingredient
-          questions, or Nairobi delivery timing.
+          Tell our Nairobi team how you feel (tumbo, nguvu, pressure, au mifupa)
+          and we will recommend the right herb and how to take it in minutes.
         </p>
 
         <div className="pt-1">
@@ -64,7 +64,7 @@ export function StorefrontWhatsAppInvitation() {
               rel="noopener noreferrer"
             >
               <MessageCircle className="h-4 w-4 shrink-0" />
-              <span>Chat on WhatsApp</span>
+              <span>Chat on WhatsApp Now</span>
               <ArrowUpRight className="h-4 w-4 shrink-0" />
             </a>
           </Button>

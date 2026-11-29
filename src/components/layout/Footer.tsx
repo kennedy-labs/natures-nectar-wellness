@@ -17,8 +17,8 @@ export function Footer() {
               Nature&apos;s Nectar Wellness
             </p>
             <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
-              Small-batch herbal teas, raw forest honey, mineral resins, and
-              botanical formulations delivered across Kenya.
+              Natural Kenyan herbs for stomach, energy, pressure, and family
+              wellness — delivered across Kenya with M-Pesa &amp; Cash on Pickup.
             </p>
             <div className="space-y-2 border-t border-border/70 pt-4 text-xs text-muted-foreground">
               <p className="flex items-start gap-2">
@@ -54,7 +54,7 @@ export function Footer() {
               <ul className="space-y-2 text-muted-foreground">
                 <li>
                   <Link className="transition-colors hover:text-foreground" href="/products">
-                    All Formulations
+                    All Remedies
                   </Link>
                 </li>
                 <li>
@@ -72,7 +72,7 @@ export function Footer() {
 
             <div className="space-y-3">
               <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Apothecary
+                Help &amp; Care
               </p>
               <ul className="space-y-2 text-muted-foreground">
                 <li>
@@ -82,7 +82,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link className="transition-colors hover:text-foreground" href="/faq">
-                    Customer FAQ
+                    Questions (FAQ)
                   </Link>
                 </li>
                 {whatsappUrl ? (

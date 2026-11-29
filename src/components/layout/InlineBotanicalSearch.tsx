@@ -11,6 +11,7 @@ import {
   getInventoryStatusLabel,
 } from "@/features/inventory/utils/inventory.utils";
 import type { Product } from "@/features/products/types/product.types";
+import { getProductProblemMeta } from "@/features/products/utils/problem-taxonomy";
 import { formatKes } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -29,7 +30,7 @@ type InlineBotanicalSearchProps = {
 export function InlineBotanicalSearch({
   variant = "subbar",
   initialQuery = "",
-  placeholder = "Search raw honey, shilajit, hibiscus tea...",
+  placeholder = "Search acid, tumbo, pressure, nguvu, or herb name...",
   className,
 }: InlineBotanicalSearchProps) {
   const router = useRouter();
@@ -160,10 +161,10 @@ export function InlineBotanicalSearch({
       <form
         onSubmit={handleSubmit}
         role="search"
-        aria-label="Search botanical products"
+        aria-label="Search herbs or symptoms"
         className={cn(
           "flex items-center gap-2 rounded-lg border border-border/85 bg-card transition-colors focus-within:border-primary/60 focus-within:ring-1 focus-within:ring-primary/20",
-          isHero ? "h-11 px-3.5" : "h-10 px-3"
+          isHero ? "h-12 px-3.5" : "h-10 px-3"
         )}
       >
         <Search
@@ -182,7 +183,7 @@ export function InlineBotanicalSearch({
             if (!open) setOpen(true);
           }}
           placeholder={placeholder}
-          aria-label="Search herbal formulations"
+          aria-label="Search by stomach, pressure, energy, or herb name"
           autoComplete="off"
           className="h-full min-w-0 flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground/85 focus:outline-none"
         />
@@ -216,7 +217,7 @@ export function InlineBotanicalSearch({
           className={cn(
             "inline-flex shrink-0 items-center justify-center rounded-md font-medium transition-colors",
             isHero
-              ? "h-8 bg-primary px-3 text-xs text-primary-foreground hover:bg-primary/90"
+              ? "h-8 bg-primary px-3.5 text-xs text-primary-foreground hover:bg-primary/90"
               : "h-7 px-2 text-xs text-primary hover:bg-muted"
           )}
         >
@@ -227,13 +228,13 @@ export function InlineBotanicalSearch({
       {open ? (
         <div
           role="region"
-          aria-label={trimmedQuery ? "Search suggestions" : "Popular formulations"}
+          aria-label={trimmedQuery ? "Search suggestions" : "Popular remedies"}
           className="absolute left-0 right-0 top-full z-40 mt-1.5 overflow-hidden rounded-lg border border-border/85 bg-background shadow-md"
         >
           <div className="border-b border-border/60 px-3 py-2 text-xs font-medium text-muted-foreground">
             {trimmedQuery
               ? `Matches for "${trimmedQuery}"`
-              : "Popular picks"}
+              : "Popular remedies in Kenya"}
           </div>
 
           {activeError ? (
@@ -258,6 +259,7 @@ export function InlineBotanicalSearch({
               {visibleItems.map((product) => {
                 const status = getInventoryStatus(product.stockQuantity);
                 const statusLabel = getInventoryStatusLabel(status);
+                const problemMeta = getProductProblemMeta(product);
 
                 return (
                   <li key={product.id}>
@@ -283,14 +285,6 @@ export function InlineBotanicalSearch({
 
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-[11px] text-muted-foreground">
-                          {product.category?.name ? (
-                            <>
-                              <span>{product.category.name}</span>
-                              <span className="mx-1" aria-hidden="true">
-                                ·
-                              </span>
-                            </>
-                          ) : null}
                           <span
                             className={cn(
                               "font-medium",
@@ -303,6 +297,10 @@ export function InlineBotanicalSearch({
                           >
                             {statusLabel}
                           </span>
+                          <span className="mx-1" aria-hidden="true">
+                            ·
+                          </span>
+                          <span>{problemMeta.bracketProblem}</span>
                         </p>
                         <p className="truncate text-sm font-medium text-foreground transition-colors group-hover:text-primary">
                           {product.name}
@@ -319,13 +317,13 @@ export function InlineBotanicalSearch({
             </ul>
           ) : (
             <div className="px-3.5 py-4 text-xs text-muted-foreground">
-              No matching formulations found.{" "}
+              No matching remedies found.{" "}
               <Link
-                href="/categories"
+                href="/products"
                 onClick={() => setOpen(false)}
                 className="font-medium text-primary underline-offset-4 hover:underline"
               >
-                Browse categories
+                See all remedies
               </Link>
             </div>
           )}
@@ -339,7 +337,7 @@ export function InlineBotanicalSearch({
               <span>
                 {trimmedQuery
                   ? `See all results for "${trimmedQuery}"`
-                  : "Browse all formulations"}
+                  : "Browse all remedies"}
               </span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>

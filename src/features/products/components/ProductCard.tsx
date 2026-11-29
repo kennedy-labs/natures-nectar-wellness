@@ -6,6 +6,10 @@ import {
   getInventoryStatusLabel,
 } from "@/features/inventory/utils/inventory.utils";
 import { AddToCartButton } from "@/features/products/components/AddToCartButton";
+import {
+  getPlainProductDescription,
+  getProductProblemMeta,
+} from "@/features/products/utils/problem-taxonomy";
 import { formatKes } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -16,6 +20,7 @@ type ProductCardProps = {
   description: string;
   benefits?: string | null;
   categoryName?: string | null;
+  categorySlug?: string | null;
   price: number;
   stockQuantity: number;
   image?: string | null;
@@ -29,6 +34,7 @@ export function ProductCard({
   description,
   benefits,
   categoryName,
+  categorySlug,
   price,
   stockQuantity,
   image,
@@ -36,13 +42,20 @@ export function ProductCard({
 }: ProductCardProps) {
   const inventoryStatus = getInventoryStatus(stockQuantity);
   const statusLabel = getInventoryStatusLabel(inventoryStatus);
-  const trimmedBenefits = benefits?.trim() || "";
-  const trimmedDescription = description.trim();
-  const summaryText =
-    trimmedBenefits &&
-    trimmedBenefits.toLowerCase() !== trimmedDescription.toLowerCase()
-      ? trimmedBenefits
-      : trimmedDescription;
+  const problemMeta = getProductProblemMeta({
+    name,
+    slug,
+    description,
+    benefits,
+    category: { name: categoryName, slug: categorySlug },
+  });
+  const summaryText = getPlainProductDescription({
+    name,
+    slug,
+    description,
+    benefits,
+    category: { name: categoryName, slug: categorySlug },
+  });
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card text-card-foreground transition-[transform,border-color,box-shadow] duration-200 ease-out group-hover:-translate-y-0.5 group-hover:border-primary/40 group-hover:shadow-[0_14px_28px_-16px_rgba(20,34,27,0.14)]">
@@ -63,7 +76,7 @@ export function ProductCard({
               <Leaf className="h-4 w-4" />
             </div>
             <span className="font-display text-xs font-medium tracking-wide text-muted-foreground">
-              Nature&apos;s Nectar
+              {name}
             </span>
           </div>
         )}
@@ -96,8 +109,11 @@ export function ProductCard({
           </span>
         </div>
 
-        <h3 className="mt-2 line-clamp-2 font-display text-[19px] font-medium leading-[1.28] tracking-tight text-foreground transition-colors group-hover:text-primary">
-          {name}
+        <h3 className="mt-2 font-display text-[19px] font-medium leading-[1.28] tracking-tight text-foreground transition-colors group-hover:text-primary">
+          {name}{" "}
+          <span className="font-sans text-[13px] font-medium text-primary">
+            ({problemMeta.bracketProblem})
+          </span>
         </h3>
 
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
