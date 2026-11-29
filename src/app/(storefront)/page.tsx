@@ -90,19 +90,8 @@ export default async function HomePage() {
             />
           </div>
 
-          <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <Button
-              asChild
-              size="lg"
-              className="min-h-11 w-full bg-[#FCFBF8] text-[#14221B] hover:bg-[#EFECE4] sm:w-auto"
-            >
-              <a href="#pick-your-problem">
-                <span>Chagua Shida Yako · Pick Your Problem</span>
-                <ArrowRight className="h-4 w-4 shrink-0" />
-              </a>
-            </Button>
-
-            {whatsappUrl ? (
+          {whatsappUrl ? (
+            <div className="mt-4">
               <Button
                 asChild
                 size="lg"
@@ -114,8 +103,8 @@ export default async function HomePage() {
                   <span>Uliza WhatsApp</span>
                 </a>
               </Button>
-            ) : null}
-          </div>
+            </div>
+          ) : null}
 
           <div className="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#D5E4D9]">
             <span>100% Natural Herbs</span>
